@@ -7,7 +7,7 @@ data model, and schema-only source audit. The legacy journal analysis
 prototype can read a local export and write a summary. The next milestone is
 source inspection, starting with the remaining Samsung Health, Strava, and
 HabitShare evidence described in the [source audit](SOURCE_AUDIT.md).
-The normalized ingestion pipeline and dashboard remain planned. The
+The [local export inspector](../README.md#inspect-a-private-export) can inventory folders and ZIPs before provider-specific mapping. The normalized ingestion pipeline and dashboard remain planned. The
 [broader experience-app vision](PERSONAL_EXPERIENCE_VISION.md) builds on that
 future pipeline.
 

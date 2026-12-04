@@ -52,6 +52,24 @@ python -m unittest test_analysis
 
 `comparison.html` requires `__JOURNAL_DATA__` replacement and host styling. It is a template, not a standalone dashboard. Generated copies containing personal data belong in `private/`.
 
+## Inspect a private export
+
+Run the source inspector on an export folder or ZIP before writing an adapter.
+By default it inventories only member names, file types, and sizes. If you have
+confirmed the header line of your delimited exports, pass its 1-based position
+to inspect the column names. Use a private output folder outside the input.
+
+```powershell
+python inspect_export.py 'C:/private/samsung-health-export.zip' --output 'C:/private/samsung-inventory.json'
+python inspect_export.py 'C:/private/strava-export.zip' --csv-header-row 1 --output 'C:/private/strava-headers.json'
+```
+
+The tool streams ZIP member headers directly. JSON and other sidecar
+formats contribute only file metadata. Use the header option
+only for a known header and review filenames and headers before sharing an
+inventory. Source-specific field mappings, units, and overlap still require
+a representative export. [Samsung Health export steps](https://www.samsung.com/us/support/answer/ANS10001379/).
+
 ## Future workflow
 
 After implementation, drop recurring exports into a local inbox, run `health sync`, review `health doctor`, and generate reports. These commands do not exist yet. Adding a metric requires an inspected sample, documented units and mappings, provenance, synthetic fixtures, and missing-data tests.
