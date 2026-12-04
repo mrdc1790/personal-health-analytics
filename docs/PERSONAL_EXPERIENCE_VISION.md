@@ -37,6 +37,22 @@ These are candidate projects to validate against real spreadsheet formats and ta
 
 **Engineering evidence:** adapter contracts, entity resolution, provenance, validation, clear UX, recoverable failures, tests and an architecture diagram. Package a problem statement, success measures, limitations, runnable synthetic demo and short walkthrough. This makes technical choices and customer discovery visible without exposing private history.
 
+
+The current Sheets workflow gives the demo a concrete import contract.
+
+| Input | Fields for the demo | Handling |
+| --- | --- | --- |
+| Yearly set logs | Date, artist billing, rating, event where present | Assign a stable import key from the export and source row. Keep two same-day sets distinct. The older and newer layouts use different attendee/event columns. |
+| Artist ranking | Artist name and category ratings, with a weighted score out of 10 | Validate fresh category entries as 1–5 integers. Preserve and flag older fractional inputs. Keep the source scores and their scale. |
+| Joint bills and aliases | Billing text, confirmed performer credits, and alias mappings | Keep the original billing. Count one set per source row and one credit per canonical artist per set. |
+| Earlier manual credits | Artist and count without an individual dated row | Show these in career counts. Keep them out of dated attendance metrics. |
+
+For an initial fixture use two same-date shows by **Signal Current**, one
+joint bill with **Night Prism**, and an alternate spelling for Night Prism.
+Add a ranked artist with no attendance evidence. The demo passes when the
+two shows stay distinct, the joint bill counts as one set with two artist
+credits, and the unmatched artist is visibly unresolved.
+
 ### 2. Festival planning and reflection
 
 Combine ranked artists, a manually imported lineup and calendar availability to propose a set schedule and recap attended sets. Show schedule conflicts, date/time precision and user preference explanations. Attendance requires confirmation after the event; a calendar booking is insufficient. Health/recovery overlays are optional private views with context and uncertainty, never a public drug-history demo.
@@ -62,7 +78,7 @@ Calendar read access and Tasks read access are separate optional permissions. Pr
 ## Extension sequence and success criteria
 
 1. Complete health source audits and the ingestion/quality foundation.
-2. In a separate bounded milestone, inspect the EDM ranking and sets-seen spreadsheet headers locally; publish only a synthetic mapping contract.
+2. Use the verified layout and synthetic import contract above to implement the EDM ranking and sets-seen adapters.
 3. Build the artist/set explorer as the first complete public demo using shared provenance concepts, with isolated data access.
 4. Add IMDb/Goodreads imports and manual game/session records; verify each actual source before typed adapters.
 5. Add read-only Calendar/Tasks and optional Steam snapshots, then explicit AI reflection exports. Plan Android after confirming the export bridge is useful.
