@@ -35,3 +35,9 @@ contributors are not expected to have access.
 - In the final work summary, briefly state the Project update, or explain why
   tracking was unnecessary or unavailable. These instructions guide agents
   during work; they do not create a background synchronization service.
+
+## Layout and checks
+
+- `analyze.py` is the legacy analysis entry point. `inspect_export.py` inventories export structure. See the README before opening personal exports.
+- CI uses Python 3.13. From the root, install dependencies with `python -m pip install -r requirements.txt` and verify with `python -m unittest discover -q`.
+- Use synthetic fixtures for public tests. Keep real exports and generated summaries in private local storage.
