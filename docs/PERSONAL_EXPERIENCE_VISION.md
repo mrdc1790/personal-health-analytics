@@ -4,7 +4,7 @@
 
 Build a private, local-first record of experiences: books read, films watched/rated, games played, artists ranked, live sets attended, habits, workouts, meals, sleep, and journal context. The shared timeline should help recall and reflect, while each domain retains its own meaning and precision. This repository starts with health analytics; broadening it does not require replacing useful source apps.
 
-Examples below are proposals, not statements about the user's habits, attendance, rankings, or health. No personal spreadsheets or account exports were inspected for this vision. Project-specific column mappings and examples require a separate local source audit; public demonstrations use synthetic data.
+Examples below are proposals, not statements about the user's habits, attendance, rankings, or health. No personal spreadsheets or account exports were inspected for this vision. Project-specific column mappings and examples require a separate local source audit; public portfolio examples use synthetic or public data.
 
 ## Modules and integration approach
 
@@ -25,7 +25,7 @@ Use separate private domain modules and export projections. Public music demos s
 
 ## Solution engineering portfolio projects
 
-These are candidate projects to validate against real spreadsheet formats and target job requirements. Choose one complete workflow before building the whole personal app.
+These are candidate projects to validate against real spreadsheet formats and target job requirements. Choose one complete workflow before building the whole personal app. The [Artist Set Explorer](https://adampollack.net/artist-set-explorer.html) is an existing public portfolio example.
 
 ### 1. Artist and live-set explorer — recommended first public demo
 
@@ -66,6 +66,8 @@ Compare calendar blocks and task completion with recorded workouts, meals, hydra
 A weekly or monthly timeline of reading, films, games, live music, workouts and user-confirmed journal highlights. AI can draft a recap with citations to local records, identify missing detail and suggest questions. The user chooses domains and removes sensitive context before any external model call. Avoid a universal life score or automatic psychological interpretation.
 
 ## Journal, AI, Calendar, and Tasks experiments
+
+The existing Journal Companion prototype renders weekly and weekend counts from the local journal export. Use those summaries as a starting point for the private experience timeline.
 
 - **Event context:** suggest that a journal entry may relate to a concert, travel day or workout; display supporting time/source evidence and request user confirmation of the link.
 - **Private weekly reflection:** combine sleep coverage, activity, food/water logging and confirmed habits with selected journal annotations; show what is known and missing before producing a recap.
