@@ -108,20 +108,41 @@ def inspect(source, header_row=None):
                 files=files, issues=errors, formats=dict(Counter(item["format"] for item in files)))
 
 
+def summarize_inventory(report):
+    known_formats = {"csv", "tsv", "json", "xml", "txt", "fit", "gpx", "tcx", "zip", "gz"}
+    formats = Counter()
+    for kind, count in report["formats"].items():
+        formats[kind if kind in known_formats else "other"] += count
+    return {
+        "format_version": report["format_version"],
+        "input_kind": report["input_kind"],
+        "csv_header_row": report["csv_header_row"],
+        "formats": dict(sorted(formats.items())),
+        "header_statuses": dict(Counter(item["header_status"] for item in report["files"]
+                                        if "header_status" in item)),
+        "issue_count": len(report["issues"]),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("--csv-header-row", type=int, help="Inspect only this line of each CSV/TSV")
+    parser.add_argument("--summary-only", action="store_true",
+                        help="Omit names, sizes, extensions outside the format list, and header values")
     parser.add_argument("--output", type=Path, required=True, help="New local JSON inventory file")
     args = parser.parse_args()
     try:
         report = inspect(args.source, args.csv_header_row)
+        total = len(report["files"])
+        if args.summary_only:
+            report = summarize_inventory(report)
         with args.output.open("x", encoding="utf-8") as stream:
             json.dump(report, stream, ensure_ascii=False, indent=2)
             stream.write("\n")
     except (OSError, ValueError, BadZipFile) as error:
         parser.exit(1, f"Could not inspect export: {error}\n")
-    print(f'Inspected {len(report["files"])} files. Inventory saved locally.')
+    print(f"Inspected {total} files. Inventory saved locally.")
 
 
 if __name__ == "__main__":

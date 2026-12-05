@@ -62,7 +62,12 @@ to inspect the column names. Use a private output folder outside the input.
 ```powershell
 python inspect_export.py 'C:/private/samsung-health-export.zip' --output 'C:/private/samsung-inventory.json'
 python inspect_export.py 'C:/private/strava-export.zip' --csv-header-row 1 --output 'C:/private/strava-headers.json'
+python inspect_export.py 'C:/private/samsung-health-export.zip' --summary-only --output 'C:/private/samsung-summary.json'
 ```
+
+Use `--summary-only` to review format counts and header-read status without
+listing filenames, sizes, unknown extensions, or column values. File counts
+still describe the export, so review them before sharing.
 
 The tool streams ZIP member headers directly. JSON and other sidecar
 formats contribute only file metadata. Use the header option

@@ -34,3 +34,14 @@ class ExportInspectorTests(unittest.TestCase):
             self.assertEqual(result["files"][0]["columns"], ["date", "metric"])
             self.assertEqual(result["files"][1]["header_status"], "invalid_delimited_header")
             self.assertFalse((src.parent / "data").exists())
+
+    def test_summary_excludes_member_and_header_text(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "private-person.csv").write_text("private-column\nprivate-row\n", encoding="utf-8")
+            (root / "route.private-extension").touch()
+            summary = inspect_export.summarize_inventory(inspect_export.inspect(root, header_row=1))
+            self.assertEqual(summary, {
+                "format_version": 1, "input_kind": "directory", "csv_header_row": 1,
+                "formats": {"csv": 1, "other": 1}, "header_statuses": {"observed": 1}, "issue_count": 0,
+            })
