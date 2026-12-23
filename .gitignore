@@ -1,13 +1,4 @@
-# Personal sources and generated results
-private/
-reference/
-data/
-inbox/
-reports/
-exports/
-backups/
-local-audit/
-config/personal/
+# Datasets and exported files
 *.db
 *.db-*
 *.sqlite
@@ -27,9 +18,37 @@ config/personal/
 *.jpg
 *.jpeg
 *.pdf
+*.ndjson
+*.parquet
+*.feather
+*.arrow
+*.xlsx
+*.xls
+*.ods
+*.7z
+*.html
+*.htm
+!/comparison.html
+
 # Only reviewed, explicitly synthetic fixtures
-!tests/fixtures/synthetic/**/
-!tests/fixtures/synthetic/**
+!/tests/fixtures/synthetic/**
+
+# Private inputs, notebooks, and generated reports
+private/
+reference/
+data/
+inbox/
+reports/
+exports/
+backups/
+local-audit/
+**/config/personal/
+generated/
+outputs/
+*.ipynb
+.ipynb_checkpoints/
+*-report.md
+*_report.md
 
 # Credentials and personal configuration
 .env
@@ -39,9 +58,9 @@ config/personal/
 *.key
 credentials*
 secrets*
-config/custom_substances.yaml
-config/local.*
-.streamlit/secrets.toml
+**/config/custom_substances.yaml
+**/config/local.*
+**/.streamlit/secrets.toml
 
 # Python and editor state
 __pycache__/

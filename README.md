@@ -32,7 +32,11 @@ Python handles ingestion and analysis. GitHub hosts source and documentation; pe
 - No telemetry, automatic cloud upload, or subscription requirement is planned.
 - Raw exports, databases, generated reports, personal mappings, credentials, backups, and detailed audits are ignored by Git.
 - Public audits disclose schema only, excluding personal counts, dates, findings, and mappings.
-- Review every staged file; ignore rules do not prevent forced additions. Public fixtures must be synthetic.
+- Keep notebooks, real exports, and generated reports under ignored local directories.
+- Stage only reviewed paths. Preview them with `git add --dry-run -- <paths>` before staging,
+  then review the staged paths and contents with `git diff --cached --name-status` and
+  `git diff --cached`. Forced additions bypass ignore rules. Public fixtures must be
+  synthetic and reviewed before staging.
 - Keep backups outside Git, preferably encrypted, and test restoration of raw sources, database, and configuration.
 - AI context exports require deliberate selection and review; omit journal prose, names, and locations by default.
 
@@ -74,6 +78,19 @@ formats contribute only file metadata. Use the header option
 only for a known header and review filenames and headers before sharing an
 inventory. Source-specific field mappings, units, and overlap still require
 a representative export. [Samsung Health export steps](https://www.samsung.com/us/support/answer/ANS10001379/).
+
+## License
+
+The [MIT License](LICENSE) covers the original tools (`analyze.py` and
+`inspect_export.py`), the synthetic tests (`test_analysis.py` and
+`test_inspect_export.py`), the `comparison.html` template, and
+the **Legacy prototype** and **Inspect a private export** usage sections of
+this README.
+
+Personal data, real exports, generated health reports, private configuration,
+planning and source-audit documents, and third-party materials are outside
+this grant. Third-party dependencies, CI actions, and reference checkouts
+retain their own licenses.
 
 ## Future workflow
 
