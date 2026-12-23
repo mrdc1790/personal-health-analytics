@@ -6,7 +6,7 @@ The design keeps raw source records and provenance so derived metrics can be tra
 
 ## Current status
 
-This repository contains planning documents and a small legacy journal-analysis prototype. The normalized database, import pipeline, `health` CLI, and dashboard are **planned, not implemented**. A journal export was inspected locally; Samsung Health, Strava, and HabitShare adapters await representative exports.
+This repository contains planning documents, an export inspector and a legacy journal-analysis prototype. The normalized database, import pipeline, `health` CLI, and dashboard are **planned**. Local inspection covers Journal and one Samsung Health archive. Strava and HabitShare still need representative exports.
 
 - [Source audit](docs/SOURCE_AUDIT.md): verified schema observations and missing evidence.
 - [Proposed data model](docs/PROPOSED_DATA_MODEL.md): SQLite entities, provenance, identity, and time handling.

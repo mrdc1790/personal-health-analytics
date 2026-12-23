@@ -2,12 +2,12 @@
 
 ## Disclosure and evidence
 
-This public audit contains schema observations only. Personal filenames, hashes, counts, coverage dates, mappings, prose, and findings remain in ignored `private/SOURCE_AUDIT_LOCAL.md`. Facts below come from the available JSON; they do not establish compatibility with all app versions.
+This public audit contains schema observations only. Personal filenames, hashes, counts, coverage dates, mappings, prose, and findings remain in ignored `private/SOURCE_AUDIT_LOCAL.md`. Schema observations below come from the available exports and do not establish compatibility with all app versions.
 
 | Source | Evidence | Status |
 | --- | --- | --- |
 | PsychonautWiki Journal | Local Android Journal 15.5 JSON snapshot | Structure inspected; recurring exports not verified |
-| Samsung Health | No representative export supplied | Metrics, schemas, IDs, coverage unverified |
+| Samsung Health | One local personal-data ZIP | CSV structure, selected IDs, time formats and sample sidecars inspected. Re-export stability pending |
 | Strava | No representative export supplied | Bulk-export workflow documented; layout unverified |
 | HabitShare | Product identified; no export supplied | Export support and layout unverified |
 | Health Connect | Official Android documentation | Optional bridge; actual device data unverified |
@@ -41,9 +41,35 @@ Only one snapshot is available: overlap, revisions, and deletions remain unverif
 - Retain each source occurrence with its file and JSON location. Use internal IDs and an auditable reconciliation layer; unresolved records must not silently enter analytical totals.
 - Validate against overlapping snapshots, an edited event, and identical legitimate occurrences before accepting a reconciliation policy.
 
+## Samsung Health personal-data ZIP
+
+The inspected archive includes CSV tables and JSON sidecars. The private inventory retains filenames, full headers, coverage, duplicate checks and the archive digest. These observations apply to one export version. Use `--csv-header-row 2` with the README inspector for this layout after confirming the metadata row. Keep inventories private.
+
+The first CSV record carries metadata. The second gives column names. Data rows had one extra empty trailing field. Parse CSV quoting before handling that field and flag any other width mismatch. Preserve original headers, including dotted prefixes. The table below uses short names for readability.
+
+| Table suffix | Fields or links to preserve | Interpretation |
+| --- | --- | --- |
+| `food_intake` | `food_info_id`, `amount`, `unit`, `calorie`, `meal_type` | Preserve unit tokens as strings until mapped. |
+| `nutrition` | `meal_type`, `calorie`, `protein`, `carbohydrate`, `total_fat`, `sodium` | Check whether meals summarize intake rows before aggregating either source. |
+| `water_intake` | `amount`, `unit_amount` | Preserve both values. Confirm serving semantics against a known entry before conversion. |
+| `sleep` | `sleep_duration`, `efficiency`, `sleep_type`, `combined_id`, `integrated_id` | Verify duration units and reconcile combined sleep and naps before daily totals. |
+| `sleep_stage` | `sleep_id`, `stage`, interval | Check whether `sleep_id` references sleep session `datauuid`. Preserve raw stage codes. |
+| `exercise` | `exercise_type`, `duration`, `distance`, `calorie`, `live_data`, `location_data` | Verify duration units. Keep tracks private. Match Strava copies separately. |
+| `pedometer_step_count` | `count`, `walk_step`, `run_step`, `duration`, `distance` | Compare duration with interval length. Keep daily summaries separate. |
+| `heart_rate` | `heart_rate`, `min`, `max`, `binning_data` | Inspect referenced JSON for heart-rate samples and sample times. |
+| `hrv` | `binning_data` | Inspect referenced JSON for HRV samples. Verify units and sample clocks separately. |
+
+The inspected timestamp fields include `start_time` and `end_time` with millisecond precision (`YYYY-MM-DD HH:MM:SS.sss`). The observed `time_offset` uses the signed `UTC±HHMM` format. Preserve both. Validate the clock basis against a known device event before applying the offset to avoid shifting an instant twice. A numeric offset alone cannot reconstruct travel or timezone rules.
+
+Evaluate source, table and `datauuid` as a candidate identity after checking presence and uniqueness privately. Keep `deviceuuid`, `pkg_name`, `update_time` and optional client identifiers as provenance. Test identity across another export before using it to merge edits. Compare unchanged and edited payloads under the same key and report collisions. Missing rows in a later snapshot need separate review.
+
+[Samsung's SDK unit guide](https://developer.samsung.com/health/android/data/guide/health-data-store.html) suggests meters for distance, milliseconds for time and milliliters for water. Verify each exported field independently. Recorded duration and elapsed time can represent different measurements.
+
+Evaluate completeness and suitability for analysis separately for each source table.
+
 ## Remaining audits
 
-**Samsung Health:** inventory archive files, metadata/header rows, JSON sidecars, high-resolution samples, units, IDs, source devices, timestamps, revisions, and overlap. Inspect every present metric, explicitly including nutrition and hydration. Sleep stages, resting HR, HRV, and body composition are conditional, not confirmed. Distinguish source summaries from raw observations.
+For each source keep the original archive and a second overlapping snapshot when available. Compare units, timestamps, source IDs and revisions privately. Publish only schema observations.
 
 **Strava:** begin with [bulk exports](https://support.strava.com/en-us/articles/15401919-how-do-i-export-my-strava-data). Inspect actual summary and activity formats. Samsung-origin copies must preserve both source records without doubling workout totals. The [developer guide](https://developers.strava.com/docs/getting-started/) currently requires a subscription to create an API app; optional OAuth is deferred.
 
