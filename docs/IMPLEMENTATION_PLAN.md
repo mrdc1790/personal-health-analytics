@@ -4,10 +4,13 @@
 
 Milestone 0 is complete. The repository publishes the initial plan, proposed
 data model, and schema-only source audit. The legacy journal analysis
-prototype can read a local export and write a summary. The next milestone is
-source inspection, starting with the remaining Samsung Health, Strava, and
-HabitShare evidence described in the [source audit](SOURCE_AUDIT.md).
-The [local export inspector](../README.md#inspect-a-private-export) can inventory folders and ZIPs before provider-specific mapping. The normalized ingestion pipeline and dashboard remain planned. The
+prototype can read a local export and write a summary. The [source audit](SOURCE_AUDIT.md)
+records initial schema observations from one Samsung Health export. Milestone 1
+still needs representative Strava and HabitShare exports and overlapping or
+edited records to verify identity and re-export behavior. The
+[local export inspector](../README.md#inspect-a-private-export) can inventory
+folders and ZIPs before provider-specific mapping. The normalized ingestion
+pipeline and dashboard remain planned. The
 [broader experience-app vision](PERSONAL_EXPERIENCE_VISION.md) builds on that
 future pipeline.
 
